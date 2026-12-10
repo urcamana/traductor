@@ -11,7 +11,7 @@
   "icons": [
     {
       "src": "https://mematalimon.com.ar/IMG/icono.png",
-      "sizes": "192x192",
+      "sizes": "500x500",
       "type": "image/jpeg",
       "purpose": "any"
     },
@@ -19,7 +19,7 @@
       "src": "https://mematalimon.com.ar/IMG/icono.png",
       "sizes": "512x512",
       "type": "image/jpeg",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
