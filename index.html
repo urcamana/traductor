@@ -418,6 +418,9 @@
     <!-- Activación -->
     <section id="activationView" class="card">
       <h1>Activá tus auriculares</h1>
+<p style="font-size: 0.78rem; color: var(--muted);">
+  <strong>Versión Beta Gratuita:</strong> servicio de prueba incluido con tus auriculares, sujeto a disponibilidad y a un límite de 50 traducciones diarias por código.
+</p>
       <p>Ingresá el código de tu caja (ej. <strong>M10-XXXXXX</strong> o <strong>A6S-XXXXXX</strong>). Quedará vinculado a este teléfono.</p>
       <input id="codeInput" type="text" placeholder="CÓDIGO-XXXXXX" maxlength="24" autocomplete="off" />
       <button id="btnActivate">Activar licencia</button>
@@ -648,10 +651,10 @@ async function checkAudioHardware(requestPermIfNeeded = false) {
       el.btnTurnOther.disabled = !canUse;
     }
 
-    function updateQuota(usedToday, dailyLimit = 100) {
-      const remaining = Math.max(0, dailyLimit - usedToday);
-      el.quotaBadge.textContent = `${remaining} restantes hoy`;
-    }
+function updateQuota(usedToday, dailyLimit = 50) {
+  const remaining = Math.max(0, dailyLimit - usedToday);
+  el.quotaBadge.textContent = `${remaining} restantes hoy`;
+}
 
     async function activateCode(codeToActivate) {
       el.activationError.textContent = "";
