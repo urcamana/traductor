@@ -920,13 +920,23 @@ function updateQuota(usedToday, dailyLimit = 50) {
       navigator.mediaDevices.addEventListener("devicechange", () => checkAudioHardware(false));
     }
 
-    // Inicio
+// Inicio
     state.deviceUuid = getOrCreateDeviceUuid();
     initPwa();
     checkAudioHardware(false);
 
-    const savedCode = localStorage.getItem("tws_license_code");
-    if (savedCode) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlCode = String(urlParams.get("code") || "").trim().toUpperCase();
+    const savedCode = String(localStorage.getItem("tws_license_code") || "").trim().toUpperCase();
+
+    if (urlCode) {
+      el.codeInput.value = urlCode;
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+      activateCode(urlCode);
+    } else if (savedCode) {
       el.codeInput.value = savedCode;
       activateCode(savedCode);
     }
