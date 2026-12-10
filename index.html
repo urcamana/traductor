@@ -408,8 +408,8 @@
       <div class="quota-pill" id="quotaBadge">100 restantes hoy</div>
     </header>
 
-    <div id="hwBanner" class="hw-banner blocked">
-      <span id="hwText">Conectá tus auriculares Bluetooth y tocá Comprobar.</span>
+<div id="hwBanner" class="hw-banner ok">
+      <span id="hwText">Audio listo (Bluetooth o cable). Tocá Comprobar para verificar el mic.</span>
       <button id="btnCheckHw" class="btn-secondary" style="padding: 8px 12px; font-size: 0.78rem;">
         Comprobar
       </button>
@@ -599,9 +599,9 @@
       }
     }
 
-    async function checkAudioHardware(requestPermIfNeeded = false) {
+async function checkAudioHardware(requestPermIfNeeded = false) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
-        setHardwareStatus(false, "Tu navegador no soporta detección de audio.");
+        setHardwareStatus(true, "Audio listo (verificá el volumen de tus auriculares).");
         return;
       }
       try {
@@ -610,7 +610,7 @@
           stream.getTracks().forEach(t => t.stop());
         }
         const devices = await navigator.mediaDevices.enumerateDevices();
-        const btKeywords = /(bluetooth|bt|tws|airpods|buds|headset|headphone|earbud|earphone|m10|f9|hands-free|wireless)/i;
+        const btKeywords = /(bluetooth|bt|tws|airpods|buds|headset|headphone|earbud|earphone|m10|a6s|f9|hands-free|wireless)/i;
         const hasBtLabel = devices.some(d =>
           (d.kind === "audiooutput" || d.kind === "audioinput") && btKeywords.test(d.label || "")
         );
@@ -618,12 +618,18 @@
         const extraInputs = devices.filter(d => d.kind === "audioinput" && d.deviceId && d.deviceId !== "default" && d.deviceId !== "communications");
 
         if (hasBtLabel || extraOutputs.length > 0 || extraInputs.length > 0) {
-          setHardwareStatus(true, "Auriculares / audio externo listo ✓");
+          setHardwareStatus(true, "Auriculares / audio externo detectado ✓");
+        } else if (requestPermIfNeeded) {
+          setHardwareStatus(true, "Micrófono listo ✓ (usando audio conectado)");
         } else {
-          setHardwareStatus(false, "Conectá tus auriculares Bluetooth y tocá Comprobar.");
+          setHardwareStatus(true, "Audio listo (Bluetooth o cable). Tocá Comprobar si querés verificar el mic.");
         }
       } catch (_) {
-        setHardwareStatus(false, "Permití el micrófono o conectá auriculares para continuar.");
+        // Si rechazó el permiso al tocar Comprobar, avisamos pero no bloqueamos si luego lo habilita
+        setHardwareStatus(!requestPermIfNeeded, requestPermIfNeeded
+          ? "Permiso de micrófono denegado. Habilitalo en el navegador."
+          : "Audio listo. Tocá Comprobar para habilitar el micrófono."
+        );
       }
     }
 
@@ -636,7 +642,7 @@
     }
 
     function updateActionButtons() {
-      const canUse = state.hwReady && Boolean(state.code);
+      const canUse = Boolean(state.code) && state.hwReady;
       el.btnPtt.disabled = !canUse;
       el.btnTurnMe.disabled = !canUse;
       el.btnTurnOther.disabled = !canUse;
