@@ -1,0 +1,25 @@
+{
+  "name": "Traductor · Me Mata Limón!",
+  "short_name": "Traductor MML",
+  "description": "Traductor de voz para auriculares TWS y modo cara a cara.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3EDF8",
+  "theme_color": "#9B6BBE",
+  "icons": [
+    {
+      "src": "https://mematalimon.com.ar/IMG/icono.png",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "https://mematalimon.com.ar/IMG/icono.png",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

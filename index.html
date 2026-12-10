@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Traductor · Me Mata Limón!</title>
-  <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json;charset=utf-8," />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="https://mematalimon.com.ar/IMG/logo_principal.jpg" />
   <style>
     :root {
       /* Paleta Me Mata Limón — lavanda / violeta suave */
@@ -575,16 +576,20 @@
       return id;
     }
 
+let deferredInstallPrompt = null;
+
     function initPwa() {
-      const manifestData = {
-        name: "Traductor · Me Mata Limón!",
-        short_name: "Traductor MML",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#F3EDF8",
-        theme_color: "#9B6BBE",
-        icons: []
-      };
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch((err) => {
+          console.error("Error registrando Service Worker:", err);
+        });
+      }
+    }
       const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
       document.getElementById("pwa-manifest").href = URL.createObjectURL(manifestBlob);
 
