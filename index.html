@@ -28,7 +28,7 @@
       --shadow: 0 4px 20px rgba(155, 107, 190, 0.12);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -514,8 +514,7 @@
   </div>
 
   <script>
-    // ⚠️ Cambiá esta URL por la de tu Worker cuando lo deploies
-    const WORKER_URL = "traductor.urcamana.workers.dev";
+    const WORKER_URL = "https://traductor.urcamana.workers.dev";
 
     const SPEECH_LOCALE = {
       es: "es-ES",
@@ -677,7 +676,8 @@
         el.activationView.classList.add("hidden");
         el.translatorView.classList.remove("hidden");
         updateActionButtons();
-      } catch (_) {
+      } catch (err) {
+        console.error("Activation error:", err);
         el.activationError.textContent = "Error de conexión con el servidor.";
       } finally {
         el.btnActivate.disabled = false;
@@ -756,7 +756,6 @@
       }
       window.speechSynthesis.cancel();
 
-      // Dividir textos largos para evitar el corte de Chrome (~15s)
       const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
       let idx = 0;
 
